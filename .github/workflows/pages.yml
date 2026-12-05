@@ -26,9 +26,7 @@ jobs:
           trap 'kill $SERVER || true' EXIT
           for i in {1..20}; do curl -fsS http://127.0.0.1:8000/tests/browser.html >/dev/null && break; sleep 1; done
           CHROME=$(command -v google-chrome || command -v chromium || command -v chromium-browser)
-          "$CHROME" --headless --no-sandbox --disable-dev-shm-usage --disable-gpu --virtual-time-budget=25000 --dump-dom http://127.0.0.1:8000/tests/browser.html > /tmp/browser-result.html
-          cat /tmp/browser-result.html
-          grep -q 'PASS 24 browser image tests' /tmp/browser-result.html
+          node tests/chromium.mjs "$CHROME"
       - uses: actions/configure-pages@v5
       - run: mkdir -p public && cp index.html style.css app.mjs worker.mjs .nojekyll public/ && cp -r lib docs public/
       - uses: actions/upload-pages-artifact@v3
