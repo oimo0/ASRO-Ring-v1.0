@@ -3,36 +3,36 @@
     "pass": 24,
     "n": 24,
     "wrong": 0,
-    "meanMs": 87
+    "meanMs": 92.2
   },
   "perspective": {
-    "pass": 11,
+    "pass": 12,
     "n": 12,
     "wrong": 0,
-    "meanMs": 99
+    "meanMs": 100.5
   },
   "blur": {
     "pass": 10,
     "n": 10,
     "wrong": 0,
-    "meanMs": 88
+    "meanMs": 101.8
   },
   "noise": {
     "pass": 10,
     "n": 10,
     "wrong": 0,
-    "meanMs": 86.3
+    "meanMs": 83
   },
   "partial": {
     "pass": 10,
     "n": 10,
     "wrong": 0,
-    "meanMs": 80.6
+    "meanMs": 79.8
   },
   "negative": {
     "pass": 12,
     "n": 12,
     "wrong": 0,
-    "meanMs": 76.5
+    "meanMs": 81.2
   }
 }
