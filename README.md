@@ -8,3 +8,5 @@ ASROが開発する独自の円形コード。QRコード・AI・外部JSライ�
 - SDK: lib/core.mjs (encode/decode), lib/encoder.mjs (svg/png), lib/scanner.mjs (scanImageData/scanCanvas)。
 - 容量57 UTF-8 bytes。コードは秘密情報を保護しない。Room/Platで利用する際はサーバー側の期限付きトークン検証を推奨。
 - ソースの公開はライセンス付与を意味しない。ライセンスは所有者の決定待ち。
+
+- Motion: 18秒/周の回転表示、中央ロゴ固定、アニメーションSVG保存、12フレームの自己検証。既存のv1.0復号器を使用。

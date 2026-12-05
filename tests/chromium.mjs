@@ -15,5 +15,5 @@ try {
   function evaluate(expression){return new Promise((resolve,reject)=>{const n=++id;const timeout=setTimeout(()=>{ws.removeEventListener('message',on);reject(Error('CDP timeout'))},5000);function on(e){const msg=JSON.parse(e.data);if(msg.id!==n)return;clearTimeout(timeout);ws.removeEventListener('message',on);msg.error?reject(Error(JSON.stringify(msg.error))):resolve(msg.result.result.value)}ws.addEventListener('message',on);ws.send(JSON.stringify({id:n,method:'Runtime.evaluate',params:{expression,returnByValue:true}}))})}
   let state;
   for(let i=0;i<240;i++){state=await evaluate("document.querySelector('#result')?.textContent");if(state?.startsWith('PASS')||state?.startsWith('FAIL'))break;await sleep(250)}
-  console.log(state);if(state!=='PASS 24 browser image tests')throw Error('Browser suite did not pass: '+state);
+  console.log(state);if(state!=='PASS 48 browser image tests')throw Error('Browser suite did not pass: '+state);
 } finally {ws?.close();proc.kill();await sleep(250);await rm(profile,{recursive:true,force:true}).catch(()=>{})}

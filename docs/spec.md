@@ -8,3 +8,6 @@ RS(85,65), GF(256), 原始多項式0x11d, α=2、生成多項式∏(x+α^i), i=0
 グレースケール、Otsuでクラスを分類しクラス平均の中点で二値化。連結成分の面積、充填率、縦横比から候補を抽出。四角形の幾何条件で最大16候補。4つの巡回順序ごとに射影変換（8係数）を解き、各セルを5点双線形サンプル。RS、magic、version、length、CRC、パディング、UTF-8の検証が全て通った時だけ返す。鏡像非対応。マーカー全体が必要。
 ## API
 encode(string) → Uint8Array(85); decode(bytes) → {text,bytes,corrected}; svg(text,{logo}) → SVG文字列; png(text,{size,logo}) → Promise<Blob>; scanImageData({width,height,data}) → {text,bytes,corrected,ms,corners} またはnull。実画像での性能保証はまだ行わない。
+
+## Motion表示（後方互換）
+データセルと4マーカーを一体として中心周りに18秒で360°等速回転。ロゴと白背景は静止。点の間隔、半径、ビット割当は不変。各時刻の静止フレームはv1.0コード。フレーム間の時間情報は符号化しない。svg(text,{logo,motion,angle})で動作、PNGは静止画。カメラの露光による動体ブレは別途実機検証が必要。
